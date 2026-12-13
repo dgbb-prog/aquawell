@@ -9,7 +9,7 @@ begin;
 -- Inventory categories: gallons, caps and seals in addition to the original two.
 alter table public.inventory drop constraint if exists inventory_category_check;
 alter table public.inventory add constraint inventory_category_check
-  check (category in ('Refill','Hardware','Round Gallon','Slim Gallon','Caps','Seals'));
+  check (category in ('Refill','Hardware','Round Gallon','Slim Gallon','Deliver','Seals'));
 
 alter table public.orders add column if not exists dest_lat double precision;
 alter table public.orders add column if not exists dest_lng double precision;
